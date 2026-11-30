@@ -1910,7 +1910,7 @@
     "reversal_1h": true,
     "risk_pts": 11.83,
     "mfe": 14.9,
-    "mae": 0.0,
+    "mae": 3.11,
     "new_schema": true
   },
   {
