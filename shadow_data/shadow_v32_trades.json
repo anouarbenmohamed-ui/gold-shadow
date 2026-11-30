@@ -1969,7 +1969,7 @@
     "n_models": 1,
     "reversal_1h": false,
     "risk_pts": 13.74,
-    "mfe": 0.0,
+    "mfe": 11.0,
     "mae": 0.0,
     "new_schema": true
   }
