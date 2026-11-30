@@ -1970,7 +1970,7 @@
     "reversal_1h": false,
     "risk_pts": 13.74,
     "mfe": 11.0,
-    "mae": 0.0,
+    "mae": 2.68,
     "new_schema": true
   }
 ]
