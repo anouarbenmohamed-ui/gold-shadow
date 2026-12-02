@@ -2270,7 +2270,7 @@
     "reversal_1h": false,
     "risk_pts": 13.79,
     "mfe": 19.06,
-    "mae": 9.78,
+    "mae": 11.42,
     "new_schema": true
   }
 ]
