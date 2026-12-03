@@ -2400,11 +2400,11 @@
     "entry": 3650.04,
     "sl": 3633.99,
     "tp": 3676.79,
-    "status": "OPEN",
+    "status": "WIN",
     "open_time": "2026-12-02 16:02:36",
-    "close_time": null,
-    "close_price": null,
-    "points": null,
+    "close_time": "2026-12-03 02:30 UTC",
+    "close_price": 3676.79,
+    "points": 26.75,
     "both_touched": false,
     "signal_candle_time": "2026-12-02T15:30:00+00:00",
     "delay_minutes": 2.6,
@@ -2419,7 +2419,7 @@
     "n_models": 1,
     "reversal_1h": false,
     "risk_pts": 16.05,
-    "mfe": 20.22,
+    "mfe": 26.75,
     "mae": 13.37,
     "new_schema": true
   },
@@ -2479,8 +2479,8 @@
     "n_models": 1,
     "reversal_1h": false,
     "risk_pts": 13.25,
-    "mfe": 0.0,
-    "mae": 0.0,
+    "mfe": 3.49,
+    "mae": 13.06,
     "new_schema": true
   }
 ]
