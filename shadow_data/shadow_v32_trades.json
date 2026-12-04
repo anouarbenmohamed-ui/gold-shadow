@@ -3049,7 +3049,7 @@
     "n_models": 1,
     "reversal_1h": false,
     "risk_pts": 22.39,
-    "mfe": 19.79,
+    "mfe": 34.54,
     "mae": 0.0,
     "new_schema": true
   },
@@ -3060,11 +3060,11 @@
     "entry": 3760.4,
     "sl": 3781.03,
     "tp": 3726.02,
-    "status": "OPEN",
+    "status": "LOSS",
     "open_time": "2026-12-04 18:32:27",
-    "close_time": null,
-    "close_price": null,
-    "points": null,
+    "close_time": "2026-12-04 19:00 UTC",
+    "close_price": 3781.03,
+    "points": -20.63,
     "both_touched": false,
     "signal_candle_time": "2026-12-04T18:00:00+00:00",
     "delay_minutes": 2.5,
@@ -3080,7 +3080,7 @@
     "reversal_1h": false,
     "risk_pts": 20.63,
     "mfe": 0.0,
-    "mae": 0.0,
+    "mae": 20.63,
     "new_schema": true
   }
 ]
