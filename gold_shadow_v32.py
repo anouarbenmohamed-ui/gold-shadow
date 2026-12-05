@@ -210,11 +210,9 @@ def export_csv_and_summary(trades):
         if not (t.get("delay_minutes") is not None and t["delay_minutes"] > PRE_FILTER_DELAY_MIN)
     ]
     new_only = [t for t in analysis if t.get("new_schema")]
-    # filters_all: كل الصفقات (فيها صفقات استُخرجت منها الفلاتر، فهي متفائلة)
-    # filters_new_only: الصفقات المسجلة بعد إضافة الفلاتر فقط (اختبار حقيقي)
     summary["filters_all"] = {name: rule_stats(analysis, r) for name, r in RULES.items()}
     summary["filters_new_only"] = {name: rule_stats(new_only, r) for name, r in RULES.items()}
-    # نتيجة كل استراتيجية (TREND اتجاهي / RANGE عرضي) وكل اتجاه (BUY / SELL)
+
     def _group(rows, key_fn):
         keys = sorted({key_fn(t) for t in rows})
         return {k: rule_stats(rows, lambda t, k=k: key_fn(t) == k) for k in keys}
@@ -529,7 +527,7 @@ def check_economic_news():
 
 
 # ---------------------------------------------------------------------
-# Signal detection (نفس منطق v3.2)
+# Signal detection (نفس منطق v3.2 + فلترة النموذج الواحد حسب الخيار الثالث)
 
 def resolve_tie_break(model_results, df):
     buy_p = [v["prob"] for v in model_results.values() if v["pred"] == 1]
@@ -542,6 +540,13 @@ def resolve_tie_break(model_results, df):
     if avg_sell > avg_buy and close < sma50:
         return 0
     return 1 if avg_buy >= avg_sell else 0
+
+
+def _passes_option_3(final, confs, adx):
+    """الخيار الثالث: الإبقاء على SELL للنموذج الواحد عند ADX <= 50 فقط."""
+    if len(confs) != 1:
+        return True
+    return final == 0 and adx <= 50
 
 
 def detect_signal(df, adx):
@@ -596,7 +601,15 @@ def detect_signal(df, adx):
             final = 1
         elif s > b:
             final = 0
-        return (final, "TREND", confs) if final is not None else (None, None, {})
+
+        if final is None:
+            return None, None, {}
+
+        if not _passes_option_3(final, confs, adx):
+            print(f"🚫 Filtered out by Option 3 (n_models={len(confs)}, final={final}, ADX={adx:.2f}).")
+            return None, None, {}
+
+        return final, "TREND", confs
 
     if adx < 20:
         print("⚖️ Range mode.")
