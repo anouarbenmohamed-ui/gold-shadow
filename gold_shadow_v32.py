@@ -5,7 +5,7 @@ GOLD ELITE v3.2 - SHADOW MODE (OPTION 3)
 - يطبق الخيار الثالث فقط: إبقاء SELL للنموذج الواحد عند ADX <= 50، وتجاهل باقي حالات النموذج الواحد.
 - لا يرسل أي رسالة Telegram.
 - يسجل كل إشارة ويتابعها حتى TP أو SL.
-- يكتب فقط داخل مجلد shadow_data_opt3/ ولا يلمس أي ملف آخر.
+- يحفظ النتائج داخل مجلد shadow_data/ (shadow_v32_*).
 """
 
 import os
@@ -29,10 +29,10 @@ INTERVAL = "30min"
 MAX_CANDLE_AGE_MINUTES = 45
 MAX_QUOTE_AGE_SECONDS = 180
 
-DATA_DIR = "shadow_data_opt3"
-TRADES_FILE = os.path.join(DATA_DIR, "shadow_opt3_trades.json")
-CSV_FILE = os.path.join(DATA_DIR, "shadow_opt3_trades.csv")
-SUMMARY_FILE = os.path.join(DATA_DIR, "shadow_opt3_summary.json")
+DATA_DIR = "shadow_data"
+TRADES_FILE = os.path.join(DATA_DIR, "shadow_v32_trades.json")
+CSV_FILE = os.path.join(DATA_DIR, "shadow_v32_trades.csv")
+SUMMARY_FILE = os.path.join(DATA_DIR, "shadow_v32_summary.json")
 
 UTC = datetime.timezone.utc
 
