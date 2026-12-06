@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-GOLD ELITE v3.2 - SHADOW MODE (OPTION 3)
+GOLD ELITE v3.2 - SHADOW MODE (OPTION 4)
 - نفس منطق v3.2 (4 نماذج ML + Golden Range + شمعة M30 مغلقة + سعر Quote حديث).
-- يطبق الخيار الثالث فقط: إبقاء SELL للنموذج الواحد عند ADX <= 50، وتجاهل باقي حالات النموذج الواحد.
+- يطبق الخيار الرابع: عكس BUY للنموذج الواحد في TREND إلى SELL، وإبقاء SELL للنموذج الواحد عند ADX <= 50.
 - لا يرسل أي رسالة Telegram.
 - يسجل كل إشارة ويتابعها حتى TP أو SL.
 - يحفظ النتائج داخل مجلد shadow_data/ (shadow_v32_*).
@@ -100,6 +100,8 @@ def enrich(trades):
                 t["risk_pts"] = round(abs(float(t["entry"]) - float(t["sl"])), 2)
             except Exception:
                 t["risk_pts"] = None
+        if "opt4_reversed" not in t:
+            t["opt4_reversed"] = False
         if "reversal_1h" not in t:
             flag = False
             if prev is not None:
@@ -171,7 +173,7 @@ def export_csv_and_summary(trades):
         "id", "type", "strategy", "entry", "sl", "tp", "status",
         "open_time", "close_time", "close_price", "points",
         "both_touched", "signal_candle_time", "delay_minutes",
-        "quote_age_seconds", "adx", "models",
+        "quote_age_seconds", "adx", "models", "opt4_reversed",
         "with_trend", "signal_close", "sma50", "sma200",
         "max_conf", "n_models", "reversal_1h", "risk_pts", "mfe", "mae",
         "mfe_pct_tp", "mae_pct_risk", "new_schema",
@@ -229,6 +231,7 @@ def export_csv_and_summary(trades):
     summary["by_strategy"] = _group(analysis, _strategy)
     summary["by_type"] = _group(analysis, _type)
     summary["by_strategy_type"] = _group(analysis, _strategy_type)
+    summary["by_opt4_reversed"] = _group(analysis, lambda t: str(bool(t.get("opt4_reversed"))))
     summary["by_strategy_new_only"] = _group(new_only, _strategy)
     summary["by_strategy_type_new_only"] = _group(new_only, _strategy_type)
     summary["open_by_strategy"] = {
@@ -527,7 +530,7 @@ def check_economic_news():
 
 
 # ---------------------------------------------------------------------
-# Signal detection (نفس منطق v3.2 + فلترة النموذج الواحد حسب الخيار الثالث)
+# Signal detection (نفس منطق v3.2 + تطبيق الخيار الرابع للنموذج الواحد)
 
 def resolve_tie_break(model_results, df):
     buy_p = [v["prob"] for v in model_results.values() if v["pred"] == 1]
@@ -542,15 +545,23 @@ def resolve_tie_break(model_results, df):
     return 1 if avg_buy >= avg_sell else 0
 
 
-def _passes_option_3(final, confs, adx):
-    """الخيار الثالث: الإبقاء على SELL للنموذج الواحد عند ADX <= 50 فقط."""
+def apply_option_4(final, confs, adx):
+    """الخيار الرابع في TREND عند نموذج واحد:
+    - BUY (final == 1) -> يعكس إلى SELL (final = 0) مع opt4_reversed = True.
+    - SELL (final == 0) -> يُقبل فقط إذا كان ADX <= 50 مع opt4_reversed = False.
+    """
     if len(confs) != 1:
-        return True
-    return final == 0 and adx <= 50
+        return final, False
+    if final == 1:
+        print(f"🔄 Option 4 reversal: single-model BUY -> SELL (ADX={adx:.2f}).")
+        return 0, True
+    if final == 0 and adx <= 50:
+        return 0, False
+    return None, False
 
 
 def detect_signal(df, adx):
-    """يرجع (final, strategy, confidences) أو (None, None, {})."""
+    """يرجع (final, strategy, confidences, opt4_reversed) أو (None, None, {}, False)."""
     if adx >= 25:
         print("📈 Trend mode: 4 ML models.")
         d = df.copy()
@@ -560,7 +571,7 @@ def detect_signal(df, adx):
         latest_x = d[feats].iloc[[-1]]
         if train_y.nunique() < 2:
             print("⚠️ Single target class; skipping.")
-            return None, None, {}
+            return None, None, {}, False
 
         scaler = StandardScaler()
         train_s = scaler.fit_transform(train_x)
@@ -603,13 +614,14 @@ def detect_signal(df, adx):
             final = 0
 
         if final is None:
-            return None, None, {}
+            return None, None, {}, False
 
-        if not _passes_option_3(final, confs, adx):
-            print(f"🚫 Filtered out by Option 3 (n_models={len(confs)}, final={final}, ADX={adx:.2f}).")
-            return None, None, {}
+        final, opt4_reversed = apply_option_4(final, confs, adx)
+        if final is None:
+            print(f"🚫 Filtered out by Option 4 (n_models={len(confs)}, ADX={adx:.2f}).")
+            return None, None, {}, False
 
-        return final, "TREND", confs
+        return final, "TREND", confs, opt4_reversed
 
     if adx < 20:
         print("⚖️ Range mode.")
@@ -619,13 +631,13 @@ def detect_signal(df, adx):
             float(row["upper_band"]), float(row["stoch_k"]),
         )
         if price <= lower and stoch < 15:
-            return 1, "RANGE", {}
+            return 1, "RANGE", {}, False
         if price >= upper and stoch > 85:
-            return 0, "RANGE", {}
-        return None, None, {}
+            return 0, "RANGE", {}, False
+        return None, None, {}, False
 
     print("ℹ️ ADX grey zone (20-25); no signal.")
-    return None, None, {}
+    return None, None, {}, False
 
 
 # ---------------------------------------------------------------------
@@ -666,7 +678,7 @@ def main():
     atr = float(df["atr"].iloc[-1])
     print(f"📊 ADX={adx:.2f} | closed candle={signal_candle_time}")
 
-    final, strategy, confs = detect_signal(df, adx)
+    final, strategy, confs, opt4_reversed = detect_signal(df, adx)
     if final is None:
         print("ℹ️ No qualifying signal.")
         return
@@ -689,7 +701,7 @@ def main():
 
     delay_min = (pd.Timestamp(now) - (candle_time + pd.Timedelta(minutes=30))).total_seconds() / 60
 
-    # فلتر الاتجاه (للتحليل فقط): شراء فوق SMA200، وبيع تحتها
+    # فلتر الاتجاه (للتحليل فقط): شراء فوق SMA200، وبيع تحتها (وفق الاتجاه المنفّذ)
     last = df.iloc[-1]
     sig_close, sma50, sma200 = float(last["close"]), float(last["sma50"]), float(last["sma200"])
     with_trend = bool((final == 1 and sig_close > sma200) or (final == 0 and sig_close < sma200))
@@ -714,6 +726,7 @@ def main():
         "quote_age_seconds": round(quote["age_seconds"]),
         "adx": round(adx, 2),
         "models": ", ".join(f"{k}:{v}%" for k, v in confs.items()),
+        "opt4_reversed": opt4_reversed,
         "with_trend": with_trend,
         "signal_close": round(sig_close, 2),
         "sma50": round(sma50, 2),
@@ -728,7 +741,10 @@ def main():
     })
     save_trades(trades)
     export_csv_and_summary(trades)
-    print(f"✅ Shadow signal recorded: {trade_type} @ {entry:.2f} | SL {sl:.2f} | TP {tp:.2f} | delay {delay_min:.1f} min | with_trend={with_trend}")
+    print(
+        f"✅ Shadow signal recorded: {trade_type} @ {entry:.2f} | SL {sl:.2f} | TP {tp:.2f} "
+        f"| opt4_reversed={opt4_reversed} | delay {delay_min:.1f} min | with_trend={with_trend}"
+    )
 
 
 if __name__ == "__main__":
