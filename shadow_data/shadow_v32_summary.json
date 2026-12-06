@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05 18:10:58",
+  "updated_utc": "2026-12-06 00:28:52",
   "total_signals": 114,
   "open": 1,
   "closed": 113,
@@ -190,6 +190,15 @@
       "win_rate_pct": 45.3,
       "R": 11.0,
       "points": 162.41
+    }
+  },
+  "by_opt4_reversed": {
+    "False": {
+      "closed": 112,
+      "wins": 46,
+      "win_rate_pct": 41.1,
+      "R": 9.33,
+      "points": 200.41
     }
   },
   "by_strategy_new_only": {
