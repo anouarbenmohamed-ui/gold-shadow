@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-07 02:02:27",
-  "total_signals": 115,
-  "open": 0,
+  "updated_utc": "2026-12-07 02:32:24",
+  "total_signals": 116,
+  "open": 1,
   "closed": 115,
   "wins": 48,
   "losses": 67,
@@ -249,7 +249,7 @@
   },
   "open_by_strategy": {
     "RANGE": 0,
-    "TREND": 0
+    "TREND": 1
   },
   "excursions": {
     "trades_with_data": 88,
