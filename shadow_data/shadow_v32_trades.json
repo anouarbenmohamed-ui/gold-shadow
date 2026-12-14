@@ -3791,8 +3791,8 @@
     "n_models": 1,
     "reversal_1h": false,
     "risk_pts": 10.27,
-    "mfe": 0.0,
-    "mae": 0.0,
+    "mfe": 3.04,
+    "mae": 2.21,
     "new_schema": true
   }
 ]
