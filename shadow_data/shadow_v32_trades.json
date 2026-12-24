@@ -4887,11 +4887,11 @@
     "entry": 3638.54,
     "sl": 3647.55,
     "tp": 3623.54,
-    "status": "OPEN",
+    "status": "LOSS",
     "open_time": "2026-12-24 14:32:29",
-    "close_time": null,
-    "close_price": null,
-    "points": null,
+    "close_time": "2026-12-24 15:00 UTC",
+    "close_price": 3647.55,
+    "points": -9.01,
     "both_touched": false,
     "signal_candle_time": "2026-12-24T14:00:00+00:00",
     "delay_minutes": 2.5,
@@ -4908,7 +4908,7 @@
     "reversal_1h": true,
     "risk_pts": 9.0,
     "mfe": 0.0,
-    "mae": 0.0,
+    "mae": 9.01,
     "new_schema": true
   }
 ]
