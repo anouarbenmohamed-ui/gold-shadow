@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-GOLD ELITE v3.2 - SHADOW MODE (OPTION 4)
+GOLD ELITE v3.2 - SHADOW MODE (OPTION 4 + :00 MIDDLE-GROUND FILTER)
 - نفس منطق v3.2 (4 نماذج ML + Golden Range + شمعة M30 مغلقة + سعر Quote حديث).
 - يطبق الخيار الرابع: عكس BUY للنموذج الواحد في TREND إلى SELL، وإبقاء SELL للنموذج الواحد عند ADX <= 50.
+- الحل الوسط: يستبعد إشارات opt4_reversed عند شموع رأس الساعة (:00) فقط ويسجلها في skipped_opt4_00.json للمقارنة.
 - لا يرسل أي رسالة Telegram.
 - يسجل كل إشارة ويتابعها حتى TP أو SL.
 - يحفظ النتائج داخل مجلد shadow_data/ (shadow_v32_*).
@@ -33,6 +34,7 @@ DATA_DIR = "shadow_data"
 TRADES_FILE = os.path.join(DATA_DIR, "shadow_v32_trades.json")
 CSV_FILE = os.path.join(DATA_DIR, "shadow_v32_trades.csv")
 SUMMARY_FILE = os.path.join(DATA_DIR, "shadow_v32_summary.json")
+SKIPPED_FILE = os.path.join(DATA_DIR, "skipped_opt4_00.json")
 
 UTC = datetime.timezone.utc
 
@@ -69,6 +71,26 @@ def save_trades(trades):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(trades, f, ensure_ascii=False, indent=2)
     os.replace(tmp, TRADES_FILE)
+
+
+def log_skipped_opt4_00(record):
+    """يسجل إشارات opt4_reversed المستبعدة عند شموع :00 في ملف مستقل للمقارنة."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    rows = []
+    if os.path.exists(SKIPPED_FILE):
+        try:
+            with open(SKIPPED_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, list):
+                rows = data
+        except Exception as exc:
+            print(f"⚠️ Cannot read {SKIPPED_FILE}: {exc}")
+            rows = []
+    rows.append(record)
+    tmp = SKIPPED_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, SKIPPED_FILE)
 
 
 PRE_FILTER_DELAY_MIN = 15      # إشارات متأخرة جداً (تشغيل يدوي) تُستبعد من تحليل الفلاتر
@@ -681,6 +703,20 @@ def main():
     final, strategy, confs, opt4_reversed = detect_signal(df, adx)
     if final is None:
         print("ℹ️ No qualifying signal.")
+        return
+
+    # الحل الوسط: حظر Option 4 المعكوس عند شموع رأس الساعة (:00) فقط
+    if opt4_reversed and candle_time.minute == 0:
+        print(f"⏭️ Skipped opt4_reversed at :00 ({signal_candle_time}).")
+        log_skipped_opt4_00({
+            "signal_candle_time": signal_candle_time,
+            "logged_utc": now_str,
+            "strategy": strategy,
+            "side": "BUY" if final == 1 else "SELL",
+            "adx": round(adx, 2),
+            "models": ", ".join(f"{k}:{v}%" for k, v in confs.items()),
+            "reason": "skipped_opt4_00",
+        })
         return
 
     quote = fetch_live_quote()
