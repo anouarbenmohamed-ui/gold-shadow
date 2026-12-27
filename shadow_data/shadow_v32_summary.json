@@ -1,26 +1,26 @@
 {
-  "updated_utc": "2026-12-25 20:32:42",
+  "updated_utc": "2026-12-27 00:24:50",
   "total_signals": 173,
-  "open": 1,
-  "closed": 172,
+  "open": 0,
+  "closed": 173,
   "wins": 72,
-  "losses": 100,
-  "win_rate_pct": 41.9,
-  "total_points": 238.0,
+  "losses": 101,
+  "win_rate_pct": 41.6,
+  "total_points": 236.39,
   "avg_delay_minutes": 2.6,
   "with_trend_closed": 78,
   "with_trend_win_rate_pct": 35.9,
   "with_trend_points": -15.03,
-  "against_trend_closed": 66,
-  "against_trend_win_rate_pct": 50.0,
-  "against_trend_points": 271.76,
+  "against_trend_closed": 67,
+  "against_trend_win_rate_pct": 49.3,
+  "against_trend_points": 270.15,
   "filters_all": {
     "baseline": {
-      "closed": 171,
+      "closed": 172,
       "wins": 71,
-      "win_rate_pct": 41.5,
-      "R": 12.33,
-      "points": 215.42
+      "win_rate_pct": 41.3,
+      "R": 11.33,
+      "points": 213.81
     },
     "conf_gt_70": {
       "closed": 76,
@@ -30,18 +30,18 @@
       "points": 126.6
     },
     "risk_le_20": {
-      "closed": 138,
+      "closed": 139,
       "wins": 58,
-      "win_rate_pct": 42.0,
-      "R": 10.67,
-      "points": 161.25
+      "win_rate_pct": 41.7,
+      "R": 9.66,
+      "points": 159.64
     },
     "no_reversal_1h": {
-      "closed": 133,
+      "closed": 134,
       "wins": 58,
-      "win_rate_pct": 43.6,
-      "R": 15.67,
-      "points": 245.53
+      "win_rate_pct": 43.3,
+      "R": 14.66,
+      "points": 243.92
     },
     "with_trend_sma200": {
       "closed": 78,
@@ -74,11 +74,11 @@
   },
   "filters_new_only": {
     "baseline": {
-      "closed": 144,
+      "closed": 145,
       "wins": 61,
-      "win_rate_pct": 42.4,
-      "R": 12.67,
-      "points": 256.73
+      "win_rate_pct": 42.1,
+      "R": 11.66,
+      "points": 255.12
     },
     "conf_gt_70": {
       "closed": 61,
@@ -88,18 +88,18 @@
       "points": 22.32
     },
     "risk_le_20": {
-      "closed": 122,
+      "closed": 123,
       "wins": 51,
-      "win_rate_pct": 41.8,
-      "R": 8.0,
-      "points": 121.77
+      "win_rate_pct": 41.5,
+      "R": 6.99,
+      "points": 120.16
     },
     "no_reversal_1h": {
-      "closed": 117,
+      "closed": 118,
       "wins": 52,
-      "win_rate_pct": 44.4,
-      "R": 15.67,
-      "points": 285.16
+      "win_rate_pct": 44.1,
+      "R": 14.66,
+      "points": 283.55
     },
     "with_trend_sma200": {
       "closed": 78,
@@ -139,11 +139,11 @@
       "points": 23.8
     },
     "TREND": {
-      "closed": 157,
+      "closed": 158,
       "wins": 62,
-      "win_rate_pct": 39.5,
-      "R": 8.33,
-      "points": 191.62
+      "win_rate_pct": 39.2,
+      "R": 7.33,
+      "points": 190.01
     }
   },
   "by_type": {
@@ -155,11 +155,11 @@
       "points": 43.82
     },
     "SELL": {
-      "closed": 101,
+      "closed": 102,
       "wins": 43,
-      "win_rate_pct": 42.6,
-      "R": 12.33,
-      "points": 171.6
+      "win_rate_pct": 42.2,
+      "R": 11.33,
+      "points": 169.99
     }
   },
   "by_strategy_type": {
@@ -185,20 +185,20 @@
       "points": 39.58
     },
     "TREND_SELL": {
-      "closed": 98,
+      "closed": 99,
       "wins": 41,
-      "win_rate_pct": 41.8,
-      "R": 11.33,
-      "points": 152.04
+      "win_rate_pct": 41.4,
+      "R": 10.33,
+      "points": 150.43
     }
   },
   "by_opt4_reversed": {
     "False": {
-      "closed": 152,
+      "closed": 153,
       "wins": 64,
-      "win_rate_pct": 42.1,
-      "R": 12.67,
-      "points": 227.58
+      "win_rate_pct": 41.8,
+      "R": 11.66,
+      "points": 225.97
     },
     "True": {
       "closed": 19,
@@ -217,11 +217,11 @@
       "points": 23.8
     },
     "TREND": {
-      "closed": 130,
+      "closed": 131,
       "wins": 52,
-      "win_rate_pct": 40.0,
-      "R": 8.66,
-      "points": 232.93
+      "win_rate_pct": 39.7,
+      "R": 7.66,
+      "points": 231.32
     }
   },
   "by_strategy_type_new_only": {
@@ -247,23 +247,23 @@
       "points": 154.48
     },
     "TREND_SELL": {
-      "closed": 85,
+      "closed": 86,
       "wins": 34,
-      "win_rate_pct": 40.0,
-      "R": 5.66,
-      "points": 78.45
+      "win_rate_pct": 39.5,
+      "R": 4.66,
+      "points": 76.84
     }
   },
   "open_by_strategy": {
     "RANGE": 0,
-    "TREND": 1
+    "TREND": 0
   },
   "excursions": {
-    "trades_with_data": 145,
-    "losses": 84,
-    "losses_reached_50pct_of_tp": 16,
-    "losses_reached_70pct_of_tp": 9,
-    "avg_mfe_pct_of_tp_in_losses": 20.9,
+    "trades_with_data": 146,
+    "losses": 85,
+    "losses_reached_50pct_of_tp": 17,
+    "losses_reached_70pct_of_tp": 10,
+    "avg_mfe_pct_of_tp_in_losses": 21.5,
     "wins": 61,
     "avg_mae_pct_of_risk_in_wins": 25.6,
     "wins_within_20pct_of_stop": 4
