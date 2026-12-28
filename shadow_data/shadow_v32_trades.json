@@ -5000,8 +5000,8 @@
     "n_models": 2,
     "reversal_1h": false,
     "risk_pts": 8.99,
-    "mfe": 0.0,
-    "mae": 0.0,
+    "mfe": 8.99,
+    "mae": 0.93,
     "new_schema": true
   }
 ]
