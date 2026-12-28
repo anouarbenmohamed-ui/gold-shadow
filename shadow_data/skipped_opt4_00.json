@@ -1,0 +1,11 @@
+[
+  {
+    "signal_candle_time": "2026-12-28T06:00:00+00:00",
+    "logged_utc": "2026-12-28 06:32:30",
+    "strategy": "TREND",
+    "side": "SELL",
+    "adx": 45.59,
+    "models": "RandomForest:63.0%",
+    "reason": "skipped_opt4_00"
+  }
+]
