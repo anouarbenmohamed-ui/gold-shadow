@@ -5062,7 +5062,7 @@
     "n_models": 1,
     "reversal_1h": false,
     "risk_pts": 11.54,
-    "mfe": 7.42,
+    "mfe": 18.2,
     "mae": 4.67,
     "new_schema": true
   }
