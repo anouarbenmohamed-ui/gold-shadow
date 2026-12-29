@@ -25,5 +25,14 @@
     "adx": 26.24,
     "models": "RandomForest:61.0%",
     "reason": "skipped_opt4_00"
+  },
+  {
+    "signal_candle_time": "2026-12-29T04:00:00+00:00",
+    "logged_utc": "2026-12-29 04:32:30",
+    "strategy": "TREND",
+    "side": "SELL",
+    "adx": 25.13,
+    "models": "GradientBoosting:60.8%",
+    "reason": "skipped_opt4_00"
   }
 ]
