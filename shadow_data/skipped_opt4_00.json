@@ -70,5 +70,14 @@
     "adx": 26.98,
     "models": "GradientBoosting:63.5%",
     "reason": "skipped_opt4_00"
+  },
+  {
+    "signal_candle_time": "2027-01-01T01:00:00+00:00",
+    "logged_utc": "2027-01-01 01:32:27",
+    "strategy": "TREND",
+    "side": "SELL",
+    "adx": 27.4,
+    "models": "GradientBoosting:72.9%",
+    "reason": "skipped_opt4_00"
   }
 ]
